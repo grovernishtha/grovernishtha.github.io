@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Developer Portfolio</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f8f9fa;
+        color: #1a1a1a;
+        overflow-x: hidden;
+      }
+
+      .parallax-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          135deg,
+          #ffffff 0%,
+          #f0f4ff 50%,
+          #e8f0fe 100%
+        );
+      }
+
+      .floating-shapes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .shape {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.3;
+      }
+
+      .shape1 {
+        width: 400px;
+        height: 400px;
+        background: #4361ee;
+        top: 10%;
+        left: 10%;
+      }
+
+      .shape2 {
+        width: 300px;
+        height: 300px;
+        background: #f72585;
+        bottom: 20%;
+        right: 15%;
+      }
+
+      .shape3 {
+        width: 250px;
+        height: 250px;
+        background: #7209b7;
+        top: 50%;
+        left: 50%;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: bold;
+        background: linear-gradient(135deg, #4361ee, #f72585);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: #1a1a1a;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #4361ee;
+      }
+
+      section {
+        min-height: 100vh;
+        padding: 100px 50px;
+        position: relative;
+      }
+
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+      }
+
+      .hero-content {
+        flex: 1;
+      }
+
+      .hero h1 {
+        font-size: 72px;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #4361ee, #f72585);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: 20px;
+        color: #666;
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 15px 40px;
+        background: linear-gradient(135deg, #4361ee, #f72585);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(67, 97, 238, 0.5);
+      }
+
+      .hero-image {
+        flex: 0 0 400px;
+      }
+
+      .profile-container {
+        position: relative;
+        width: 400px;
+        height: 400px;
+      }
+
+      .profile-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 3px solid;
+        border-radius: 50%;
+        border-color: #4361ee transparent #f72585 transparent;
+        animation: rotate 4s linear infinite;
+      }
+
+      @keyframes rotate {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .profile-img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid rgba(67, 97, 238, 0.3);
+      }
+
+      .section-title {
+        font-size: 48px;
+        margin-bottom: 50px;
+        text-align: center;
+      }
+
+      .experience-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      @media (max-width: 1024px) {
+        .experience-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .experience-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .experience-card {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(67, 97, 238, 0.2);
+        backdrop-filter: blur(10px);
+        transition:
+          transform 0.3s,
+          border-color 0.3s,
+          box-shadow 0.3s;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .experience-card:hover {
+        transform: translateY(-10px);
+        border-color: #4361ee;
+        box-shadow: 0 10px 40px rgba(67, 97, 238, 0.15);
+      }
+
+      .experience-card h3 {
+        color: #4361ee;
+        margin-bottom: 10px;
+        font-size: 24px;
+      }
+
+      .experience-card .role {
+        color: #f72585;
+        margin-bottom: 15px;
+        font-size: 18px;
+      }
+
+      .experience-card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .work-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        margin-top: 50px;
+      }
+
+      .work-item {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        height: 350px;
+        cursor: pointer;
+        border: 1px solid rgba(67, 97, 238, 0.2);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        background: #fff;
+      }
+
+      .work-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(67, 97, 238, 0.2);
+      }
+
+      .work-item:nth-child(1) .work-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .work-item:nth-child(2) .work-header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      }
+      .work-item:nth-child(3) .work-header {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      }
+      .work-item:nth-child(4) .work-header {
+        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+      }
+      .work-item:nth-child(5) .work-header {
+        background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      }
+      .work-item:nth-child(6) .work-header {
+        background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+      }
+
+      .work-header {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .work-header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        animation: shimmer 3s infinite;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(10%, 10%);
+        }
+      }
+
+      .work-icon {
+        font-size: 64px;
+        color: #fff;
+        z-index: 1;
+      }
+
+      .work-body {
+        padding: 25px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .work-body h3 {
+        font-size: 24px;
+        margin-bottom: 12px;
+        color: #1a1a1a;
+        font-weight: bold;
+      }
+
+      .work-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        background: rgba(67, 97, 238, 0.1);
+        color: #4361ee;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        width: fit-content;
+      }
+
+      .work-description {
+        color: #666;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .work-footer {
+        padding: 0 25px 25px;
+        display: flex;
+        align-items: center;
+        color: #4361ee;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .work-footer::after {
+        content: "→";
+        margin-left: 8px;
+        transition: margin-left 0.3s;
+      }
+
+      .work-item:hover .work-footer::after {
+        margin-left: 12px;
+      }
+
+      .contact-section {
+        text-align: center;
+      }
+
+      .contact-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        max-width: 700px;
+        margin: 0 auto 50px;
+      }
+
+      @media (max-width: 768px) {
+        .contact-info {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .contact-item {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 40px 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(67, 97, 238, 0.2);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .contact-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 40px rgba(67, 97, 238, 0.15);
+      }
+
+      .contact-icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+      }
+
+      .contact-item h3 {
+        font-size: 20px;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+      }
+
+      .contact-item a {
+        color: #4361ee;
+        text-decoration: none;
+        font-size: 18px;
+        transition: color 0.3s;
+      }
+
+      .contact-item a:hover {
+        color: #f72585;
+      }
+
+      .contact-item p {
+        color: #666;
+        font-size: 18px;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .social-links a {
+        width: 50px;
+        height: 50px;
+        background: rgba(67, 97, 238, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4361ee;
+        text-decoration: none;
+        transition:
+          background 0.3s,
+          transform 0.3s,
+          color 0.3s;
+        border: 1px solid rgba(67, 97, 238, 0.2);
+        font-weight: bold;
+      }
+
+      .social-links a:hover {
+        background: linear-gradient(135deg, #4361ee, #f72585);
+        transform: scale(1.1);
+        color: #fff;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .hero h1 {
+          font-size: 48px;
+        }
+
+        section {
+          padding: 80px 20px;
+        }
+
+        nav {
+          padding: 20px;
+        }
+
+        .profile-container {
+          width: 300px;
+          height: 300px;
+        }
+
+        .profile-img {
+          width: 250px;
+          height: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="parallax-bg"></div>
+    <div class="floating-shapes">
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+      <div class="shape shape3"></div>
+    </div>
+
+    <nav>
+      <div class="logo">Nishtha Grover's Portfolio</div>
+      <div class="nav-links">
+        <a href="#home" class="smooth-scroll">Home</a>
+        <a href="#experience" class="smooth-scroll">Experience</a>
+        <a href="#work" class="smooth-scroll">Work</a>
+        <a href="#contact" class="smooth-scroll">Contact</a>
+      </div>
+    </nav>
+
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>
+          Building <span class="gradient-text">Digital</span><br />
+          Experiences That<br />
+          Drive <span class="gradient-text">Success</span>
+        </h1>
+        <p>
+          Passionate web developer specializing in creating stunning,
+          high-performance websites for marketing agencies and their clients. I
+          transform visions into digital reality, one pixel at a time.
+        </p>
+        <a href="#contact" class="cta-button smooth-scroll"
+          >Let's Work Together</a
+        >
+      </div>
+      <div class="hero-image">
+        <div class="profile-container">
+          <div class="profile-ring"></div>
+          <img
+            src="https://media.licdn.com/dms/image/v2/D4E03AQFEw4vKhtCHrA/profile-displayphoto-crop_800_800/B4EZmlz2lCIUAI-/0/1759423493606?e=1769644800&v=beta&t=qSdNJbvb7RI03JZyb1KlAH4COziL9WjIt2mWFuGlhF4"
+            alt="Profile"
+            class="profile-img"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2 class="section-title">
+        Experience & <span class="gradient-text">Expertise</span>
+      </h2>
+      <div class="experience-grid">
+        <div class="experience-card">
+          <h3>Freelance Web Developer</h3>
+          <div class="role">2020 - Present</div>
+          <p>
+            Collaborating with marketing agencies to deliver exceptional
+            websites for their clients. Specialized in modern front-end
+            technologies, responsive design, and performance optimization.
+          </p>
+        </div>
+        <div class="experience-card">
+          <h3>Client-Focused Development</h3>
+          <div class="role">Core Philosophy</div>
+          <p>
+            Every project is an opportunity to exceed expectations. I work
+            closely with agencies to understand their clients' goals and deliver
+            solutions that drive measurable results.
+          </p>
+        </div>
+        <div class="experience-card">
+          <h3>Technical Stack</h3>
+          <div class="role">Modern Technologies</div>
+          <p>
+            Proficient in React, Shopify, Angular, Python, AWS Cloud, C# .NET,
+            JavaScript, GSAP animations, Parallax animations, and modern web
+            frameworks. Always learning and adapting to new trends.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2 class="section-title">
+        Featured <span class="gradient-text">Projects</span>
+      </h2>
+      <div class="work-grid">
+        <a href="https://ramesth.com" target="_blank" class="work-item">
+          <div class="work-header">
+            <div class="work-icon">🛍️</div>
+          </div>
+          <div class="work-body">
+            <div class="work-badge">E-Commerce</div>
+            <h3>Ramesth</h3>
+            <p class="work-description">
+              Modern e-commerce platform with seamless shopping experience and
+              advanced product showcasing.
+            </p>
+          </div>
+          <div class="work-footer">View Project</div>
+        </a>
+        <a href="https://www.pupntreats.com" target="_blank" class="work-item">
+          <div class="work-header">
+            <div class="work-icon">🐾</div>
+          </div>
+          <div class="work-body">
+            <div class="work-badge">Pet Store</div>
+            <h3>Pups n Treats</h3>
+            <p class="work-description">
+              Pet-focused e-commerce site featuring premium products and
+              delightful user experience for pet lovers.
+            </p>
+          </div>
+          <div class="work-footer">View Project</div>
+        </a>
+        <a href="https://artofpaper.in" target="_blank" class="work-item">
+          <div class="work-header">
+            <div class="work-icon">🎨</div>
+          </div>
+          <div class="work-body">
+            <div class="work-badge">Creative Portfolio</div>
+            <h3>Art of Paper</h3>
+            <p class="work-description">
+              Creative showcase platform highlighting artistic paper crafts with
+              elegant design and smooth interactions.
+            </p>
+          </div>
+          <div class="work-footer">View Project</div>
+        </a>
+        <a href="https://anushthangroups.com" target="_blank" class="work-item">
+          <div class="work-header">
+            <div class="work-icon">🏢</div>
+          </div>
+          <div class="work-body">
+            <div class="work-badge">Corporate</div>
+            <h3>Anushthan Groups</h3>
+            <p class="work-description">
+              Corporate website for business group with professional design and
+              comprehensive service information.
+            </p>
+          </div>
+          <div class="work-footer">View Project</div>
+        </a>
+        <a href="https://pikaball.in" target="_blank" class="work-item">
+          <div class="work-header">
+            <div class="work-icon">⚡</div>
+          </div>
+          <div class="work-body">
+            <div class="work-badge">Sports & Gaming</div>
+            <h3>Pikaball</h3>
+            <p class="work-description">
+              Dynamic sports and gaming platform with interactive features and
+              engaging user interface. <span style="font-weight: bolder;">(This is still a work in progress)</span>
+            </p>
+          </div>
+          <div class="work-footer">View Project</div>
+        </a>
+        <a
+          href="https://www.broadwaybuildingsolutions.com"
+          target="_blank"
+          class="work-item"
+        >
+          <div class="work-header">
+            <div class="work-icon">🔨</div>
+          </div>
+          <div class="work-body">
+            <div class="work-badge">Professional Services</div>
+            <h3>Broadway Fencing Solutions</h3>
+            <p class="work-description">
+              Professional service website for fencing company with portfolio
+              showcase and contact integration.
+            </p>
+          </div>
+          <div class="work-footer">View Project</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2 class="section-title">
+        Let's <span class="gradient-text">Connect</span>
+      </h2>
+      <p style="color: #666; font-size: 18px; margin-bottom: 50px">
+        Have a project in mind? I'd love to hear about it and discuss how we can
+        work together.
+      </p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <h3>Email</h3>
+          <a href="mailto:g.nishtha7@gmail.com">g.nishtha7@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <h3>Location</h3>
+          <p>Available for Remote Work</p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="#" title="LinkedIn">in</a>
+        <a href="#" title="GitHub">GH</a>
+        <a href="#" title="Twitter">X</a>
+        <a href="#" title="Dribbble">Dr</a>
+      </div>
+    </section>
+
+    <script>
+      // Prevent browser scroll restoration
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Wait for page to fully load including images
+      window.addEventListener("load", function () {
+        // Small delay to ensure layout is stable
+        setTimeout(function () {
+          // Refresh ScrollTrigger after everything loads
+          ScrollTrigger.refresh();
+        }, 100);
+
+        // Hero animations
+        gsap.from(".hero-content h1", {
+          duration: 1,
+          y: 100,
+          opacity: 0,
+          ease: "power4.out",
+        });
+
+        gsap.from(".hero-content p", {
+          duration: 1,
+          y: 50,
+          opacity: 0,
+          delay: 0.3,
+          ease: "power4.out",
+        });
+
+        gsap.from(".cta-button", {
+          duration: 1,
+          y: 50,
+          opacity: 0,
+          delay: 0.5,
+          ease: "power4.out",
+        });
+
+        gsap.from(".profile-container", {
+          duration: 1.2,
+          scale: 0,
+          opacity: 0,
+          delay: 0.7,
+          ease: "back.out(1.7)",
+        });
+
+        // Floating shapes parallax
+        gsap.to(".shape1", {
+          y: -100,
+          x: 50,
+          scrollTrigger: {
+            trigger: "body",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+          },
+        });
+
+        gsap.to(".shape2", {
+          y: 100,
+          x: -50,
+          scrollTrigger: {
+            trigger: "body",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+          },
+        });
+
+        gsap.to(".shape3", {
+          y: -150,
+          x: 100,
+          scrollTrigger: {
+            trigger: "body",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1,
+          },
+        });
+
+        // Experience cards animation
+        gsap.from(".experience-card", {
+          scrollTrigger: {
+            trigger: ".experience-grid",
+            start: "top 80%",
+          },
+          y: 100,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: "power3.out",
+        });
+
+        // Work items animation
+        gsap.from(".work-item", {
+          scrollTrigger: {
+            trigger: ".work-grid",
+            start: "top 80%",
+          },
+          scale: 0.8,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "back.out(1.7)",
+        });
+
+        // Contact section animation
+        gsap.from(".contact-item", {
+          scrollTrigger: {
+            trigger: ".contact-section",
+            start: "top 80%",
+          },
+          y: 100,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: "power3.out",
+        });
+
+        gsap.from(".social-links a", {
+          scrollTrigger: {
+            trigger: ".social-links",
+            start: "top 90%",
+          },
+          scale: 0,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "back.out(1.7)",
+        });
+      });
+
+      // Smooth scroll for all smooth-scroll class elements
+      document.addEventListener("DOMContentLoaded", function () {
+        const smoothScrollLinks = document.querySelectorAll(".smooth-scroll");
+
+        smoothScrollLinks.forEach(function (link) {
+          link.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+            if (href && href.startsWith("#")) {
+              e.preventDefault();
+              const target = document.querySelector(href);
+              if (target) {
+                target.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+              }
+            }
+          });
+        });
+      });
+
+      // Additional refresh on resize to maintain alignment
+      window.addEventListener("resize", function () {
+        ScrollTrigger.refresh();
+      });
+    </script>
+  </body>
+</html>
